@@ -3,7 +3,7 @@ module github.com/Massad/gin-boilerplate
 go 1.26.12
 
 require (
-	github.com/gin-contrib/gzip v1.2.8
+	github.com/gin-contrib/gzip v1.2.10
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/go-redis/redis/v7 v7.4.1
