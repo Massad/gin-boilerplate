@@ -31,7 +31,7 @@ import (
 // @contact.email  support@swagger.io
 
 // @license.name  MIT License
-// @license.url   https://github.com/Massad/gin-boilerplate/blob/master/LICENSE
+// @license.url   https://github.com/Massad/gin-boilerplate/blob/main/LICENSE
 
 // @host      localhost:9000
 // @BasePath  /v1
