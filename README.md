@@ -1,6 +1,6 @@
 ![alt tag](https://upload.wikimedia.org/wikipedia/commons/2/23/Golang.png)
 
-[![License](https://img.shields.io/github/license/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/blob/master/LICENSE) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/releases) [![Go Version](https://img.shields.io/github/go-mod/go-version/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/blob/master/go.mod) [![DB Version](https://img.shields.io/badge/DB-PostgreSQL--latest-blue)](https://github.com/Massad/gin-boilerplate/blob/master/go.mod) [![DB Version](https://img.shields.io/badge/DB-Redis--latest-blue)](https://github.com/Massad/gin-boilerplate/blob/master/go.mod)
+[![License](https://img.shields.io/github/license/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/blob/main/LICENSE) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/releases) [![Go Version](https://img.shields.io/github/go-mod/go-version/Massad/gin-boilerplate)](https://github.com/Massad/gin-boilerplate/blob/main/go.mod) [![DB Version](https://img.shields.io/badge/DB-PostgreSQL--latest-blue)](https://github.com/Massad/gin-boilerplate/blob/main/go.mod) [![DB Version](https://img.shields.io/badge/DB-Redis--latest-blue)](https://github.com/Massad/gin-boilerplate/blob/main/go.mod)
 
 # Golang Gin Boilerplate v3
 
@@ -24,9 +24,14 @@ The fastest way to deploy a RESTful API with [Gin Framework](https://github.com/
 
 ### Prerequisites
 
-- Go 1.26.10+
+- Go 1.26.12+
 - PostgreSQL
 - Redis
+
+CI selects its Go toolchain from `go.mod`. Go 1.26.12 is the minimum supported
+patch because it includes standard-library security fixes; see the
+[Go release history](https://go.dev/doc/devel/release#go1.26.0). Rebuild and redeploy
+existing binaries after upgrading Go so they include the patched standard library.
 
 ### Setup
 
@@ -109,6 +114,24 @@ make test
 Use a dedicated test database and Redis instance. The connection parser tests
 require PostgreSQL trust authentication because they exercise different password
 values. CI provisions disposable services for these checks.
+
+### Security Checks
+
+Run the same vulnerability check used by CI with the Go version declared in
+`go.mod` (set `GOTOOLCHAIN=go1.26.12` to select that exact toolchain locally):
+
+```bash
+go version
+go mod verify
+go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+govulncheck ./...
+```
+
+Ensure your Go binary directory (`GOBIN`, or `$(go env GOPATH)/bin` when unset)
+is on `PATH`. Standard-library findings require upgrading Go and rebuilding;
+updating a module such as `golang.org/x/crypto` does not update `net/http`.
+Keep this check enabled and update the minimum Go patch in `go.mod` and this
+README when a newer compatible security patch is required.
 
 ### SSL (Optional)
 
